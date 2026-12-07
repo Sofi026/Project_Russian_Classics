@@ -1,0 +1,237 @@
+/* =========================================
+   Базовые настройки и сброс
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Основной цвет страницы (пергамент/кремовый) */
+    background-color: #FFE4C4; 
+    /* Читаемый шрифт с засечками для текста */
+    font-family: 'Georgia', serif; 
+    /* Основной цвет текста (коричневый) */
+    color: #A52A2A; 
+    line-height: 1.6;
+    
+    /* Центрируем контент на странице */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* =========================================
+   Контейнер
+   ========================================= */
+.container {
+    background-color: #fffaf0; /* Слегка светлый фон для контраста */
+    max-width: 800px;
+    width: 100%;
+    padding: 40px;
+    /* Рамка и тень в стиле старинной книги */
+    border: 2px solid #BC8F8F; 
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(128, 0, 0, 0.15);
+    
+    /* Отступы между элементами внутри */
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+
+/* =========================================
+   Заголовки и текст
+   ========================================= */
+h1 {
+    /* Используем каллиграфический шрифт для заголовков */
+    font-family: 'Great Vibes', cursive;
+    color: #800000; /* Темно-бордовый */
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: normal; /* Great Vibes и так тонкий */
+}
+
+h2, h3 {
+    color: #800000;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #BC8F8F;
+    padding-bottom: 5px;
+}
+
+p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   Кнопки
+   ========================================= */
+button {
+    /* Основной цвет кнопки */
+    background-color: #A0522D; 
+    color: #FFE4C4;
+    border: 2px solid #800000;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-family: 'Georgia', serif;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Плавный переход для hover-эффекта */
+    margin-top: 10px;
+    margin-right: 10px;
+}
+
+/* Hover-эффект для кнопок */
+button:hover {
+    background-color: #800000; /* Меняем цвет на темно-бордовый при наведении */
+    color: #FFE4C4;
+    transform: translateY(-3px); /* Кнопка чуть подпрыгивает */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: translateY(0); /* При клике кнопка возвращается на место */
+}
+
+/* Стили для форм с вариантами ответов */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+label:hover {
+    background-color: #BC8F8F; /* Подсветка варианта при наведении */
+    color: #fff;
+}
+
+input[type="radio"] {
+    margin-right: 10px;
+    transform: scale(1.2); /* Чуть увеличиваем радиокнопки */
+    cursor: pointer;
+}
+
+/* Разделители и списки */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #BC8F8F;
+    margin: 20px 0;
+}
+
+/* =========================================
+   Стили для страницы результатов (progress.html)
+   ========================================= */
+.answers-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.answer-item {
+    margin-bottom: 15px; 
+    padding: 15px; 
+    border-left: 5px solid; 
+    background-color: #fffaf0;
+    border-radius: 5px;
+}
+
+/* Правильный ответ (зеленая рамка) */
+.correct-answer {
+    border-left-color: #4CAF50; 
+}
+
+/* Неправильный ответ (красная рамка) */
+.wrong-answer {
+    border-left-color: #f44336; 
+}
+
+.user-choice {
+    font-weight: bold;
+}
+
+/* Цвет текста выбранного ответа */
+.correct-answer .user-choice {
+    color: #4CAF50;
+}
+
+.wrong-answer .user-choice {
+    color: #f44336;
+}
+
+.correct-choice {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* =========================================
+   Стили для картинок
+   ========================================= */
+/* Картинка на главной странице */
+.home-image-container {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.main-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 300px; /* Ограничиваем высоту, чтобы не занимала весь экран */
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    border: 3px solid #BC8F8F;
+}
+
+/* Картинки в викторине и прогрессе */
+.question-image-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.question-image {
+    max-width: 100%;
+    height: 200px; /* Фиксированная высота для одинакового вида */
+    object-fit: cover; /* Обрезает картинку, сохраняя пропорции */
+    border-radius: 8px;
+    border: 2px solid #BC8F8F;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   Базовая адаптивность (для мобильных)
+   ========================================= */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.5rem; /* Уменьшаем заголовок на маленьких экранах */
+    }
+
+    button {
+        width: 100%; /* Кнопки на всю ширину */
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}

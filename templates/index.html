@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Русская классика{% endblock %}
+
+{% block content %}
+    <h1>Русская классика</h1>
+    
+    <div class="home-image-container">
+        <img src="{{ url_for('static', filename='images/home.jpg') }}" alt="Русская классика" class="main-image">
+    </div>
+
+    <p>
+        Добро пожаловать в викторину, посвящённую великим произведениям русской литературы! 
+        Проверьте свои знания о героях, сюжетах и авторах золотого века. 
+        Вас ждут 15 вопросов, которые помогут вспомнить школьную программу и открыть для себя что-то новое.
+    </p>
+
+    <a href="/app"><button>Начать игру</button></a>
+    <a href="/progress"><button>Посмотреть прогресс</button></a>
+{% endblock %}

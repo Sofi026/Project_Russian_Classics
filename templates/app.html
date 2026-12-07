@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Викторина — Русская классика{% endblock %}
+
+{% block content %}
+    <h1>Вопрос {{ q_number }} из {{ total }}</h1>
+    
+    <!-- Выбор картинки в зависимости от четности вопроса -->
+    <div class="question-image-container">
+        {% if q_number % 2 == 0 %}
+            <img src="{{ url_for('static', filename='images/even.jpg') }}" alt="Иллюстрация" class="question-image">
+        {% else %}
+            <img src="{{ url_for('static', filename='images/odd.jpg') }}" alt="Иллюстрация" class="question-image">
+        {% endif %}
+    </div>
+
+    <form method="POST">
+        <p><strong>{{ question.question }}</strong></p>
+        
+        {% for option in question.options %}
+            <div>
+                <input type="radio" name="option" value="{{ loop.index0 }}" id="opt_{{ loop.index0 }}" required>
+                <label for="opt_{{ loop.index0 }}">{{ option }}</label>
+            </div>
+        {% endfor %}
+        
+        <br>
+        <button type="submit">Далее</button>
+    </form>
+{% endblock %}

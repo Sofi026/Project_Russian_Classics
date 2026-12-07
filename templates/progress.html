@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Результаты — Русская классика{% endblock %}
+
+{% block content %}
+    <h1>Результаты викторины</h1>
+
+    <!-- Картинка для страницы прогресса -->
+    <div class="question-image-container">
+        <img src="{{ url_for('static', filename='images/progress.jpg') }}" alt="Итоги" class="question-image">
+    </div>
+
+    {% if no_attempts %}
+        <p>Вы ещё не проходили викторину. Самое время начать!</p>
+        <a href="/"><button>На главную</button></a>
+    {% else %}
+        <!-- Блок с результатом последней попытки -->
+        <div class="last-attempt">
+            <h2>Последняя попытка от {{ last_attempt.date }}</h2>
+            <p><strong>Результат: {{ last_attempt.score }} из {{ last_attempt.total }}</strong></p>
+            
+            <h3>Разбор ответов:</h3>
+            <ul class="answers-list">
+                {% for ans in last_attempt.answers %}
+                    <li class="answer-item {% if ans.is_correct %}correct-answer{% else %}wrong-answer{% endif %}">
+                        <p><strong>{{ loop.index }}. {{ ans.question_text }}</strong></p>
+                        <p>Ваш ответ: 
+                            <span class="user-choice">
+                                {{ ans.user_choice }} 
+                                {% if ans.is_correct %}(Верно){% else %}(Неверно){% endif %}
+                            </span>
+                        </p>
+                        {% if not ans.is_correct %}
+                            <p>Правильный ответ: <span class="correct-choice">{{ ans.correct_choice }}</span></p>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Блок с историей попыток (если их больше 1) -->
+        {% if history|length > 1 %}
+            <hr>
+            <h3>История попыток (последние {{ history|length }}):</h3>
+            <ul>
+                {% for attempt in history|reverse %}
+                    <li>
+                        <strong>{{ attempt.date }}</strong>: {{ attempt.score }} из {{ attempt.total }}
+                        {% if loop.first %} (Это текущая){% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <br>
+        <a href="/"><button>Пройти заново</button></a>
+    {% endif %}
+{% endblock %}
