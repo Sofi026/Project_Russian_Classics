@@ -111,4 +111,7 @@ def progress():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Render передает порт через переменную окружения PORT
+    # Мы явно указываем host="0.0.0.0", чтобы приложение было доступно снаружи
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
